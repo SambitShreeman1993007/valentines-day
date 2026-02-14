@@ -1,0 +1,458 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine My Love ❤️</title>
+
+<style>
+
+:root{
+  --red:#c9182b;
+  --rose:#ff3f6c;
+  --pink:#ff9ab5;
+  --blush:#ffd6e5;
+  --sunset:#ff9f43;
+  --white:#ffffff;
+}
+
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Segoe UI",sans-serif;
+  background:
+  linear-gradient(135deg,
+  #c9182b,
+  #ff3f6c,
+  #ff9ab5,
+  #ff9f43,
+  #ffffff);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Main Container */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:70px 20px;
+}
+
+/* Soft Glow */
+.glow{
+  text-shadow:
+  0 0 10px pink,
+  0 0 20px hotpink,
+  0 0 40px rgba(255,0,100,0.6);
+}
+
+/* Fade Animation */
+.fade{
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* FLOATING BACKGROUND EMOJIS */
+
+.float{
+  position:fixed;
+  bottom:-50px;
+  font-size:22px;
+  pointer-events:none;
+  animation:floatUp linear infinite;
+  opacity:0.9;
+  filter:drop-shadow(0 0 5px pink);
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-120vh);}
+}
+
+/* HERO SECTION */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  max-width:700px;
+  line-height:1.7;
+  animation:pulse 3s infinite;
+}
+
+/* Soft Pulse */
+@keyframes pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:0.7;}
+}
+
+/* MESSAGE SECTION */
+
+.message{
+  background:rgba(255,255,255,0.18);
+  border-radius:25px;
+  padding:45px 25px;
+  margin:70px auto;
+  max-width:900px;
+  box-shadow:0 0 30px rgba(255,20,147,0.7);
+}
+
+.message h2{
+  margin-bottom:25px;
+}
+
+/* PROPOSAL */
+
+.proposal{
+  margin:220px 0;
+}
+
+.proposal h2{
+  font-size:2.5rem;
+  margin-bottom:35px;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  transform: translateX(10px);
+}
+
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:16px 35px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:35px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 15px pink;
+}
+
+#yesBtn{
+  background:#ff2f6e;
+  color:white;
+}
+
+#noBtn{
+  background:#555;
+  color:white;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+/* KISS AREA */
+
+.kiss-area{
+  margin-top:40px;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+}
+
+.couple{
+  font-size:60px;
+  display:flex;
+  gap:50px;
+  animation:moveClose 2s forwards;
+}
+
+@keyframes moveClose{
+  to{gap:5px;}
+}
+
+.bounce{
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* POPUP MESSAGE */
+
+.love-msg{
+  margin-top:25px;
+  font-size:1.4rem;
+  color:#fff;
+  text-shadow:0 0 15px pink;
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:rgba(255,255,255,0.25);
+  padding:8px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:0.9rem;
+  box-shadow:0 0 10px pink;
+  z-index:99;
+}
+
+/* FOOTER */
+
+footer{
+  padding:25px;
+  background:rgba(255,255,255,0.2);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .message{
+    padding:25px 15px;
+  }
+
+  button{
+    width:90%;
+  }
+
+  .couple{
+    font-size:45px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_1bfe9efdb3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" id="musicBtn">🔊 Music</div>
+
+<!-- HERO -->
+<section class="hero container fade">
+
+<h1 class="glow">Happy Valentine’s Day, My Love ❤️</h1>
+
+<p>
+My sunshine, You are my sweetest & cheesiest dream come true 😘💖
+</p>
+
+</section>
+
+<!-- MESSAGE -->
+<section class="message container fade">
+
+<h2 class="glow">For my beautiful valentine 💝</h2>
+
+<p>
+
+My Love ❤️,<br><br>
+
+From the day you entered my life, everything became brighter, warmer, and sweeter 💕.  
+Your smile is more precious than chocolates 🍫, your hugs are my safest place 🤗, and your laughter is my favorite melody 🎶🥰.<br><br>
+
+With you, every moment feels like a minion-style adventure — silly, joyful, colorful, and full of love 💛😍.  
+You make me stronger, happier, and more complete every single day 💖.<br><br>
+
+Thank you for respecting me, trusting me, supporting me, and loving me with your pure heart 😘.  
+You are my peace, my passion, my purpose, and my paradise 💞.<br><br>
+
+On this Valentine’s Day, I promise you forever —  
+To hold you when you’re tired, protect you when you’re weak, celebrate you when you shine, and love you in every season 🌹💘.<br><br>
+
+You are my always, my forever, my everything ❤️💋.
+
+</p>
+
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal container fade">
+
+<h2 class="glow">Will You Be My Valentine?💘</h2>
+
+<div class="btns" id="btnArea">
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 💔</button>
+
+</div>
+
+<div class="kiss-area" id="kissArea">
+
+<div class="couple bounce">
+  <span>💏</span>
+  <span>💋</span>
+</div>
+
+<div class="love-msg">
+Forever Yours 😘💞💖
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+Made with Endless Love 💕 by Your Super Husband 🥰
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+/* Floating Emojis */
+
+const floats = [
+"❤️","💖","💘","💞","💕","🍫","🍬","🧸","🌈",
+"💛","😍","😘","🥰","💋","🐻"
+];
+
+function createFloat(){
+
+  const el = document.createElement("div");
+  el.classList.add("float");
+
+  el.innerHTML = floats[Math.floor(Math.random()*floats.length)];
+
+  el.style.left = Math.random()*100+"vw";
+  el.style.animationDuration = (5+Math.random()*5)+"s";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),10000);
+}
+
+setInterval(createFloat,350);
+
+/* Buttons */
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const kissArea = document.getElementById("kissArea");
+const btnArea = document.getElementById("btnArea");
+
+let scale = 1;
+
+noBtn.addEventListener("click",()=>{
+
+  scale += 0.3;
+  yesBtn.style.transform = `scale(${scale})`;
+
+  if(scale > 3){
+
+    yesBtn.style.position="fixed";
+    yesBtn.style.inset="0";
+    yesBtn.style.borderRadius="0";
+    yesBtn.style.fontSize="2.2rem";
+    yesBtn.style.zIndex="99";
+
+  }
+
+  navigator.vibrate?.(120);
+
+});
+
+/* YES */
+
+yesBtn.addEventListener("click",()=>{
+
+  btnArea.style.display="none";
+  kissArea.style.display="flex";
+
+  startHeartBurst();
+
+  navigator.vibrate?.(250);
+
+});
+
+/* Hearts */
+
+function startHeartBurst(){
+
+  let count = 0;
+
+  const interval = setInterval(()=>{
+
+    for(let i=0;i<6;i++){
+
+      const h = document.createElement("div");
+      h.classList.add("float");
+      h.innerHTML = ["❤️","💖","💞","💕"][Math.floor(Math.random()*4)];
+
+      h.style.left = Math.random()*100+"vw";
+      h.style.fontSize="26px";
+      h.style.animationDuration="3s";
+
+      document.body.appendChild(h);
+
+      setTimeout(()=>h.remove(),4000);
+    }
+
+    count++;
+
+    if(count>6) clearInterval(interval);
+
+  },500);
+
+}
+
+/* Music */
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let playing = false;
+
+musicBtn.addEventListener("click",()=>{
+
+  if(!playing){
+    music.play();
+    musicBtn.textContent="🔇 Mute";
+  }else{
+    music.pause();
+    musicBtn.textContent="🔊 Music";
+  }
+
+  playing = !playing;
+
+});
+
+</script>
+
+</body>
+</html>
